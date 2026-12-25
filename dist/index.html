@@ -55,6 +55,44 @@
     let currentBounds = null;
     const osrmCache = new Map();
 
+    // Haversine distance in meters for client-side TSP/2-opt optimization
+    function distMeters(a, b) {
+      const R = 6371000;
+      const toRad = x => (x * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const s1 = Math.sin(dLat / 2);
+      const s2 = Math.sin(dLng / 2);
+      const h = s1 * s1 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * s2 * s2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
+    // Optimizes intermediate stops with 2-opt while keeping start (and hotel return at end if roundtrip)
+    function optimizeStopsOrder(stops) {
+      if (stops.length <= 3) return stops.slice();
+      const isRoundtrip = stops[stops.length - 1].name === stops[0].name;
+      const route = stops.slice();
+      const startIdx = 1;
+      const endIdx = isRoundtrip ? route.length - 2 : route.length - 1;
+
+      let improved = true;
+      while (improved) {
+        improved = false;
+        for (let i = startIdx; i < endIdx; i++) {
+          for (let j = i + 1; j <= endIdx; j++) {
+            const before = distMeters(route[i - 1], route[i]) + distMeters(route[j], route[j + 1] || route[j]);
+            const after = distMeters(route[i - 1], route[j]) + distMeters(route[i], route[j + 1] || route[i]);
+            if (after + 1 < before) {
+              const slice = route.slice(i, j + 1).reverse();
+              route.splice(i, j - i + 1, ...slice);
+              improved = true;
+            }
+          }
+        }
+      }
+      return route;
+    }
+
     async function drawRoute(stops) {
       window.routeLayers.forEach(layer => map.removeLayer(layer));
       window.routeLayers = [];
@@ -95,7 +133,8 @@
     }
 
     async function renderDay(dayNumber) {
-      const stops = ITINERARY_DATA.filter(item => item.day === Number(dayNumber));
+      const rawStops = ITINERARY_DATA.filter(item => item.day === Number(dayNumber));
+      const stops = optimizeStopsOrder(rawStops);
       stopsLayer.clearLayers();
       const listEl = document.getElementById("stops-list");
       listEl.innerHTML = "";
