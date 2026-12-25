@@ -1,74 +1,74 @@
-day,date,time,duration_min,mode,name,lat,lng,address,notes,booking_ref_hint
-1,2026-12-30,13:16,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo,
-1,2026-12-30,13:20,4,walking,Puerta del Sol,40.4168,-3.7038,"Puerta del Sol, 28013 Madrid",225 m a pie desde parada anterior (duracion_min=tramo),
-1,2026-12-30,13:26,6,walking,Plaza Mayor,40.4155,-3.7074,"Plaza Mayor, 28012 Madrid",337 m a pie desde parada anterior (duracion_min=tramo),
-1,2026-12-30,13:29,3,walking,Mercado de San Miguel,40.4155,-3.7093,"Plaza de San Miguel, s/n, 28005 Madrid",161 m a pie desde parada anterior (duracion_min=tramo),
-1,2026-12-30,13:37,8,walking,Catedral de la Almudena,40.4155,-3.7147,"Calle de Bailen, 10, 28013 Madrid",457 m a pie desde parada anterior (duracion_min=tramo),
-1,2026-12-30,13:42,5,walking,Palacio Real,40.418,-3.7144,"Calle de Bailen, s/n, 28071 Madrid",279 m a pie desde parada anterior (duracion_min=tramo); Entrada reservada 13:30,
-1,2026-12-30,13:54,12,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",683 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-2,2026-12-31,09:00,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora estimada (no consta en archivo original),
-2,2026-12-31,09:11,11,walking,Barrio de las Letras (Plaza de Santa Ana),40.4146,-3.6996,"Plaza de Santa Ana, 28012 Madrid",644 m a pie desde parada anterior (duracion_min=tramo),
-2,2026-12-31,09:26,15,walking,Museo Reina Sofia,40.4079,-3.6943,"Calle de Santa Isabel, 52, 28012 Madrid",870 m a pie desde parada anterior (duracion_min=tramo),
-2,2026-12-31,09:38,12,walking,Museo del Prado,40.4138,-3.6921,"Calle de Ruiz de Alarcon, 23, 28014 Madrid",682 m a pie desde parada anterior (duracion_min=tramo),
-2,2026-12-31,10:01,23,walking,Gran Via (Plaza de Callao),40.42,-3.7052,"Plaza de Callao, 28013 Madrid",1306 m a pie desde parada anterior (duracion_min=tramo),
-2,2026-12-31,10:21,20,walking,Templo de Debod,40.4238,-3.7178,"Calle Ferraz, 1, 28008 Madrid",1147 m a pie desde parada anterior (duracion_min=tramo),
-2,2026-12-31,10:42,21,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",1212 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-3,2027-01-01,09:00,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora estimada (no consta en archivo original),
-3,2027-01-01,09:33,33,walking,Parque del Retiro (estanque),40.4153,-3.6838,"Plaza de la Independencia, 7, 28001 Madrid",1925 m a pie desde parada anterior (duracion_min=tramo),
-3,2027-01-01,09:45,12,walking,Puerta de Alcala,40.4203,-3.6885,"Plaza de la Independencia, 28001 Madrid",684 m a pie desde parada anterior (duracion_min=tramo),
-3,2027-01-01,09:52,7,walking,Plaza de Cibeles,40.4192,-3.6927,"Plaza de Cibeles, 28014 Madrid",376 m a pie desde parada anterior (duracion_min=tramo),
-3,2027-01-01,10:22,30,walking,Plaza de Espana,40.4238,-3.7124,"Plaza de Espana, 28008 Madrid",1744 m a pie desde parada anterior (duracion_min=tramo),
-3,2027-01-01,10:37,15,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",893 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-4,2027-01-02,10:27,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo,
-4,2027-01-02,10:39,12,walking,"Calle San Bernardo 5, oficina Yellow Tours / Big Bus",40.4231,-3.7036,"Calle de San Bernardo, 5-7, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Salida excursion a Toledo 11:00,
-4,2027-01-02,10:51,12,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion,
-5,2027-01-03,12:44,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo,
-5,2027-01-03,13:58,74,walking,Estadio Santiago Bernabeu,40.4531,-3.6883,"Av. de Concha Espina, 1, 28036 Madrid",4276 m a pie desde parada anterior (duracion_min=tramo); Partido 16:15; tramo largo,
-5,2027-01-03,15:12,74,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",4276 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado tras partido,
-6,2027-01-04,09:14,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo,
-6,2027-01-04,09:46,32,walking,Paseo de la Castellana (Plaza de Colon),40.426,-3.6882,"Plaza de Colon, 28001 Madrid",1825 m a pie desde parada anterior (duracion_min=tramo),
-6,2027-01-04,10:38,52,walking,Av. de Concha Espina 1 (Tour Bernabeu),40.453,-3.6885,"Av. de Concha Espina, 1, 28036 Madrid",3002 m a pie desde parada anterior (duracion_min=tramo); Tour Bernabeu 10:30,
-6,2027-01-04,11:52,74,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",4259 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado; tramo largo,
-7,2027-01-05,07:27,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo,
-7,2027-01-05,07:39,12,walking,"Calle San Bernardo 5, oficina Yellow Tours / Big Bus",40.4231,-3.7036,"Calle de San Bernardo, 5-7, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Salida excursion Segovia-Avila 07:45/08:00,
-7,2027-01-05,07:51,12,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion,
-8,2027-01-06,09:00,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora estimada (no consta en archivo original),
-8,2027-01-06,09:17,17,walking,Chueca (Plaza de Chueca),40.4229,-3.6975,"Plaza de Chueca, 28004 Madrid",985 m a pie desde parada anterior (duracion_min=tramo),
-8,2027-01-06,09:20,3,walking,Mercado de San Anton,40.4247,-3.6974,"Calle de Augusto Figueroa, 24, 28004 Madrid",200 m a pie desde parada anterior (duracion_min=tramo),
-8,2027-01-06,09:30,10,walking,Malasana (Plaza del Dos de Mayo),40.4265,-3.7035,"Plaza del Dos de Mayo, 28004 Madrid",554 m a pie desde parada anterior (duracion_min=tramo),
-8,2027-01-06,09:48,18,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",1063 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-9,2027-01-07,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original),
-9,2027-01-07,09:11,11,walking,Santa Maria Maggiore,41.8986,12.4996,"Piazza di Santa Maria Maggiore, 00185 Roma",631 m a pie desde parada anterior (duracion_min=tramo),
-9,2027-01-07,09:30,19,walking,Monti (Piazza della Madonna dei Monti),41.8941,12.4875,"Piazza della Madonna dei Monti, 00184 Roma",1120 m a pie desde parada anterior (duracion_min=tramo); Traslado Madrid->Roma: hora estimada,
-9,2027-01-07,09:33,3,walking,Fori Imperiali,41.8947,12.4853,"Via dei Fori Imperiali, 00186 Roma",194 m a pie desde parada anterior (duracion_min=tramo),
-9,2027-01-07,09:46,13,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",732 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-10,2027-01-08,08:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora confirmada en archivo,
-10,2027-01-08,08:50,50,walking,Plaza de San Pedro,41.9022,12.4571,"Piazza San Pietro, 00120 Citta del Vaticano",2910 m a pie desde parada anterior (duracion_min=tramo),
-10,2027-01-08,08:58,8,walking,"Via Leone IV 22, retiro de entradas Vaticano",41.9048,12.4532,"Via Leone IV, 22, 00192 Roma",433 m a pie desde parada anterior (duracion_min=tramo); Salida 30 min antes de entrada 09:00,
-10,2027-01-08,09:01,3,walking,Museos Vaticanos (entrada),41.9065,12.4536,"Viale Vaticano, 00165 Roma",192 m a pie desde parada anterior (duracion_min=tramo),
-10,2027-01-08,09:20,19,walking,Castel Sant'Angelo,41.9031,12.4663,"Lungotevere Castello, 50, 00193 Roma",1117 m a pie desde parada anterior (duracion_min=tramo),
-10,2027-01-08,09:58,38,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",2175 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-11,2027-01-09,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original),
-11,2027-01-09,09:13,13,walking,Fontana di Trevi,41.9009,12.4833,"Piazza di Trevi, 00187 Roma",750 m a pie desde parada anterior (duracion_min=tramo),
-11,2027-01-09,09:22,9,walking,Plaza de Espana (Piazza di Spagna),41.9057,12.4823,"Piazza di Spagna, 00187 Roma",540 m a pie desde parada anterior (duracion_min=tramo); Hora de llegada no consta; salida 09:00,
-11,2027-01-09,09:40,18,walking,Piazza Navona,41.8992,12.4731,"Piazza Navona, 00186 Roma",1050 m a pie desde parada anterior (duracion_min=tramo),
-11,2027-01-09,09:46,6,walking,Panteon,41.8986,12.4769,"Piazza della Rotonda, 00186 Roma",322 m a pie desde parada anterior (duracion_min=tramo),
-11,2027-01-09,09:56,10,walking,Vittoriano,41.8955,12.4829,"Piazza Venezia, 00186 Roma",605 m a pie desde parada anterior (duracion_min=tramo),
-11,2027-01-09,10:11,15,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",848 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-12,2027-01-10,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original),
-12,2027-01-10,09:25,25,walking,Bocca della Verita,41.8886,12.4815,"Piazza Bocca della Verita, 18, 00186 Roma",1447 m a pie desde parada anterior (duracion_min=tramo),
-12,2027-01-10,09:31,6,walking,Isla Tiberina,41.8899,12.4774,"Isola Tiberina, 00186 Roma",369 m a pie desde parada anterior (duracion_min=tramo),
-12,2027-01-10,09:42,11,walking,Trastevere (Santa Maria in Trastevere),41.8892,12.4696,"Piazza di Santa Maria in Trastevere, 00153 Roma",650 m a pie desde parada anterior (duracion_min=tramo),
-12,2027-01-10,10:19,37,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",2151 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-13,2027-01-11,10:36,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora confirmada en archivo,
-13,2027-01-11,10:53,17,walking,"Via del Colosseo 27, retiro de entradas",41.8902,12.4933,"Via del Colosseo, 27, 00184 Roma",984 m a pie desde parada anterior (duracion_min=tramo); Llegada prevista 11:00,
-13,2027-01-11,10:55,2,walking,Coliseo,41.8902,12.4922,"Piazza del Colosseo, 1, 00184 Roma",91 m a pie desde parada anterior (duracion_min=tramo),
-13,2027-01-11,11:06,11,walking,Palatino (Via di San Gregorio 30),41.8864,12.4868,"Via di San Gregorio, 30, 00186 Roma",615 m a pie desde parada anterior (duracion_min=tramo),
-13,2027-01-11,11:18,12,walking,Foro Romano (Largo della Salara Vecchia),41.8925,12.4853,"Largo della Salara Vecchia, 5/6, 00186 Roma",690 m a pie desde parada anterior (duracion_min=tramo),
-13,2027-01-11,11:34,16,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",911 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel,
-14,2027-01-12,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original),
-14,2027-01-12,09:10,10,walking,Mercados de Trajano,41.8955,12.4868,"Via IV Novembre, 94, 00187 Roma",580 m a pie desde parada anterior (duracion_min=tramo),
-14,2027-01-12,09:15,5,walking,Foro de Cesar,41.8937,12.4845,"Via dei Fori Imperiali, 00186 Roma",276 m a pie desde parada anterior (duracion_min=tramo),
-14,2027-01-12,09:18,3,walking,Capitolio / Piazza del Campidoglio,41.8933,12.4828,"Piazza del Campidoglio, 00186 Roma",148 m a pie desde parada anterior (duracion_min=tramo),
-14,2027-01-12,09:22,4,walking,Vittoriano,41.8955,12.4829,"Piazza Venezia, 00186 Roma",245 m a pie desde parada anterior (duracion_min=tramo),
-14,2027-01-12,09:37,15,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",848 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel; ultimo dia,
+day,date,time,duration_min,mode,name,lat,lng,address,notes
+1,2026-12-30,13:16,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo
+1,2026-12-30,13:20,4,walking,Puerta del Sol,40.4168,-3.7038,"Puerta del Sol, 28013 Madrid",225 m a pie desde parada anterior (duracion_min=tramo)
+1,2026-12-30,13:26,6,walking,Plaza Mayor,40.4155,-3.7074,"Plaza Mayor, 28012 Madrid",337 m a pie desde parada anterior (duracion_min=tramo)
+1,2026-12-30,13:29,3,walking,Mercado de San Miguel,40.4155,-3.7093,"Plaza de San Miguel, s/n, 28005 Madrid",161 m a pie desde parada anterior (duracion_min=tramo)
+1,2026-12-30,13:37,8,walking,Catedral de la Almudena,40.4155,-3.7147,"Calle de Bailen, 10, 28013 Madrid",457 m a pie desde parada anterior (duracion_min=tramo)
+1,2026-12-30,13:42,5,walking,Palacio Real,40.418,-3.7144,"Calle de Bailen, s/n, 28071 Madrid",279 m a pie desde parada anterior (duracion_min=tramo); Entrada reservada 13:30
+1,2026-12-30,13:53,11,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",683 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+2,2026-12-31,09:00,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora estimada (no consta en archivo original)
+2,2026-12-31,09:11,11,walking,Barrio de las Letras (Plaza de Santa Ana),40.4146,-3.6996,"Plaza de Santa Ana, 28012 Madrid",644 m a pie desde parada anterior (duracion_min=tramo)
+2,2026-12-31,09:25,14,walking,Museo Reina Sofia,40.4079,-3.6943,"Calle de Santa Isabel, 52, 28012 Madrid",870 m a pie desde parada anterior (duracion_min=tramo)
+2,2026-12-31,09:36,11,walking,Museo del Prado,40.4138,-3.6921,"Calle de Ruiz de Alarcon, 23, 28014 Madrid",682 m a pie desde parada anterior (duracion_min=tramo)
+2,2026-12-31,09:58,22,walking,Gran Via (Plaza de Callao),40.42,-3.7052,"Plaza de Callao, 28013 Madrid",1306 m a pie desde parada anterior (duracion_min=tramo)
+2,2026-12-31,10:17,19,walking,Templo de Debod,40.4238,-3.7178,"Calle Ferraz, 1, 28008 Madrid",1147 m a pie desde parada anterior (duracion_min=tramo)
+2,2026-12-31,10:37,20,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",1212 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+3,2027-01-01,09:00,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora estimada (no consta en archivo original)
+3,2027-01-01,09:32,32,walking,Parque del Retiro (estanque),40.4153,-3.6838,"Plaza de la Independencia, 7, 28001 Madrid",1925 m a pie desde parada anterior (duracion_min=tramo)
+3,2027-01-01,09:43,11,walking,Puerta de Alcala,40.4203,-3.6885,"Plaza de la Independencia, 28001 Madrid",684 m a pie desde parada anterior (duracion_min=tramo)
+3,2027-01-01,09:49,6,walking,Plaza de Cibeles,40.4192,-3.6927,"Plaza de Cibeles, 28014 Madrid",376 m a pie desde parada anterior (duracion_min=tramo)
+3,2027-01-01,10:18,29,walking,Plaza de Espana,40.4238,-3.7124,"Plaza de Espana, 28008 Madrid",1744 m a pie desde parada anterior (duracion_min=tramo)
+3,2027-01-01,10:33,15,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",893 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+4,2027-01-02,10:27,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo
+4,2027-01-02,10:39,12,walking,"Calle San Bernardo 5, oficina Yellow Tours / Big Bus",40.4231,-3.7036,"Calle de San Bernardo, 5-7, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Salida excursion a Toledo 11:00
+4,2027-01-02,10:51,12,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion
+5,2027-01-03,12:44,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo
+5,2027-01-03,13:55,71,walking,Estadio Santiago Bernabeu,40.4531,-3.6883,"Av. de Concha Espina, 1, 28036 Madrid",4276 m a pie desde parada anterior (duracion_min=tramo); Partido 16:15; tramo largo
+5,2027-01-03,15:06,71,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",4276 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado tras partido
+6,2027-01-04,09:14,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo
+6,2027-01-04,09:44,30,walking,Paseo de la Castellana (Plaza de Colon),40.426,-3.6882,"Plaza de Colon, 28001 Madrid",1825 m a pie desde parada anterior (duracion_min=tramo)
+6,2027-01-04,10:34,50,walking,Av. de Concha Espina 1 (Tour Bernabeu),40.453,-3.6885,"Av. de Concha Espina, 1, 28036 Madrid",3002 m a pie desde parada anterior (duracion_min=tramo); Tour Bernabeu 10:30
+6,2027-01-04,11:45,71,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",4259 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado; tramo largo
+7,2027-01-05,07:27,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora confirmada en archivo
+7,2027-01-05,07:39,12,walking,"Calle San Bernardo 5, oficina Yellow Tours / Big Bus",40.4231,-3.7036,"Calle de San Bernardo, 5-7, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Salida excursion Segovia-Avila 07:45/08:00
+7,2027-01-05,07:51,12,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",698 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion
+8,2027-01-06,09:00,0,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",Hora estimada (no consta en archivo original)
+8,2027-01-06,09:16,16,walking,Chueca (Plaza de Chueca),40.4229,-3.6975,"Plaza de Chueca, 28004 Madrid",985 m a pie desde parada anterior (duracion_min=tramo)
+8,2027-01-06,09:19,3,walking,Mercado de San Anton,40.4247,-3.6974,"Calle de Augusto Figueroa, 24, 28004 Madrid",200 m a pie desde parada anterior (duracion_min=tramo)
+8,2027-01-06,09:28,9,walking,Malasana (Plaza del Dos de Mayo),40.4265,-3.7035,"Plaza del Dos de Mayo, 28004 Madrid",554 m a pie desde parada anterior (duracion_min=tramo)
+8,2027-01-06,09:46,18,walking,Hotel Petit Palace Arenal,40.4172,-3.7064,"Calle del Arenal, 16, 28013 Madrid",1063 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+9,2027-01-07,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original)
+9,2027-01-07,09:11,11,walking,Santa Maria Maggiore,41.8986,12.4996,"Piazza di Santa Maria Maggiore, 00185 Roma",631 m a pie desde parada anterior (duracion_min=tramo)
+9,2027-01-07,09:30,19,walking,Monti (Piazza della Madonna dei Monti),41.8941,12.4875,"Piazza della Madonna dei Monti, 00184 Roma",1120 m a pie desde parada anterior (duracion_min=tramo); Traslado Madrid->Roma: hora estimada
+9,2027-01-07,09:33,3,walking,Fori Imperiali,41.8947,12.4853,"Via dei Fori Imperiali, 00186 Roma",194 m a pie desde parada anterior (duracion_min=tramo)
+9,2027-01-07,09:45,12,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",732 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+10,2027-01-08,08:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora confirmada en archivo
+10,2027-01-08,08:49,49,walking,Plaza de San Pedro,41.9022,12.4571,"Piazza San Pietro, 00120 Citta del Vaticano",2910 m a pie desde parada anterior (duracion_min=tramo)
+10,2027-01-08,08:56,7,walking,"Via Leone IV 22, retiro de entradas Vaticano",41.9048,12.4532,"Via Leone IV, 22, 00192 Roma",433 m a pie desde parada anterior (duracion_min=tramo); Salida 30 min antes de entrada 09:00
+10,2027-01-08,08:59,3,walking,Museos Vaticanos (entrada),41.9065,12.4536,"Viale Vaticano, 00165 Roma",192 m a pie desde parada anterior (duracion_min=tramo)
+10,2027-01-08,09:18,19,walking,Castel Sant'Angelo,41.9031,12.4663,"Lungotevere Castello, 50, 00193 Roma",1117 m a pie desde parada anterior (duracion_min=tramo)
+10,2027-01-08,09:54,36,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",2175 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+11,2027-01-09,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original)
+11,2027-01-09,09:13,13,walking,Fontana di Trevi,41.9009,12.4833,"Piazza di Trevi, 00187 Roma",750 m a pie desde parada anterior (duracion_min=tramo)
+11,2027-01-09,09:22,9,walking,Plaza de Espana (Piazza di Spagna),41.9057,12.4823,"Piazza di Spagna, 00187 Roma",540 m a pie desde parada anterior (duracion_min=tramo); Hora de llegada no consta; salida 09:00
+11,2027-01-09,09:39,17,walking,Piazza Navona,41.8992,12.4731,"Piazza Navona, 00186 Roma",1050 m a pie desde parada anterior (duracion_min=tramo)
+11,2027-01-09,09:44,5,walking,Panteon,41.8986,12.4769,"Piazza della Rotonda, 00186 Roma",322 m a pie desde parada anterior (duracion_min=tramo)
+11,2027-01-09,09:54,10,walking,Vittoriano,41.8955,12.4829,"Piazza Venezia, 00186 Roma",605 m a pie desde parada anterior (duracion_min=tramo)
+11,2027-01-09,10:08,14,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",848 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+12,2027-01-10,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original)
+12,2027-01-10,09:24,24,walking,Bocca della Verita,41.8886,12.4815,"Piazza Bocca della Verita, 18, 00186 Roma",1447 m a pie desde parada anterior (duracion_min=tramo)
+12,2027-01-10,09:30,6,walking,Isla Tiberina,41.8899,12.4774,"Isola Tiberina, 00186 Roma",369 m a pie desde parada anterior (duracion_min=tramo)
+12,2027-01-10,09:41,11,walking,Trastevere (Santa Maria in Trastevere),41.8892,12.4696,"Piazza di Santa Maria in Trastevere, 00153 Roma",650 m a pie desde parada anterior (duracion_min=tramo)
+12,2027-01-10,10:17,36,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",2151 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+13,2027-01-11,10:36,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora confirmada en archivo
+13,2027-01-11,10:52,16,walking,"Via del Colosseo 27, retiro de entradas",41.8902,12.4933,"Via del Colosseo, 27, 00184 Roma",984 m a pie desde parada anterior (duracion_min=tramo); Llegada prevista 11:00
+13,2027-01-11,10:54,2,walking,Coliseo,41.8902,12.4922,"Piazza del Colosseo, 1, 00184 Roma",91 m a pie desde parada anterior (duracion_min=tramo)
+13,2027-01-11,11:04,10,walking,Palatino (Via di San Gregorio 30),41.8864,12.4868,"Via di San Gregorio, 30, 00186 Roma",615 m a pie desde parada anterior (duracion_min=tramo)
+13,2027-01-11,11:15,11,walking,Foro Romano (Largo della Salara Vecchia),41.8925,12.4853,"Largo della Salara Vecchia, 5/6, 00186 Roma",690 m a pie desde parada anterior (duracion_min=tramo)
+13,2027-01-11,11:30,15,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",911 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel
+14,2027-01-12,09:00,0,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",Hora estimada (no consta en archivo original)
+14,2027-01-12,09:10,10,walking,Mercados de Trajano,41.8955,12.4868,"Via IV Novembre, 94, 00187 Roma",580 m a pie desde parada anterior (duracion_min=tramo)
+14,2027-01-12,09:15,5,walking,Foro de Cesar,41.8937,12.4845,"Via dei Fori Imperiali, 00186 Roma",276 m a pie desde parada anterior (duracion_min=tramo)
+14,2027-01-12,09:17,2,walking,Capitolio / Piazza del Campidoglio,41.8933,12.4828,"Piazza del Campidoglio, 00186 Roma",148 m a pie desde parada anterior (duracion_min=tramo)
+14,2027-01-12,09:21,4,walking,Vittoriano,41.8955,12.4829,"Piazza Venezia, 00186 Roma",245 m a pie desde parada anterior (duracion_min=tramo)
+14,2027-01-12,09:35,14,walking,Hotel Virgilio,41.899,12.492,"Via Palermo, 30, 00184 Roma (Rione Monti)",848 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel; ultimo dia
