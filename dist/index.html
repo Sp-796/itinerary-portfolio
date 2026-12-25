@@ -12,6 +12,7 @@
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #111827; color: #ffffff; }
     .toolbar label { font-size: 13px; font-weight: bold; }
     .toolbar select, .toolbar button { padding: 6px 10px; border-radius: 6px; border: 1px solid #374151; background: #1f2937; color: #ffffff; cursor: pointer; font-size: 13px; }
+    .toolbar button.active { background: #1d4ed8; border-color: #2563eb; }
     .meta { margin-left: auto; font-size: 12px; color: #d1d5db; }
     .content { display: flex; flex: 1; min-height: 0; }
     #map { flex: 1; height: 100%; }
@@ -28,6 +29,7 @@
       <label for="day-select">Dia:</label>
       <select id="day-select"></select>
       <button id="fit-btn" type="button">Centrar ruta</button>
+      <button id="mode-btn" type="button" class="active">Ruta: Calles (anti-rodeo)</button>
       <div id="day-meta" class="meta">Cargando...</div>
     </div>
     <div class="content">
@@ -53,21 +55,21 @@
     const stopsLayer = L.layerGroup().addTo(map);
     window.routeLayers = [];
     let currentBounds = null;
+    let currentDay = 1;
+    let routeMode = "streets"; // "streets" (OSRM foot con filtro 1.8x) | "direct"
     const osrmCache = new Map();
 
-    // Haversine distance in meters for client-side TSP/2-opt optimization
-    function distMeters(a, b) {
+    function haversineMeters(a, b) {
       const R = 6371000;
       const toRad = x => (x * Math.PI) / 180;
       const dLat = toRad(b.lat - a.lat);
       const dLng = toRad(b.lng - a.lng);
-      const s1 = Math.sin(dLat / 2);
-      const s2 = Math.sin(dLng / 2);
-      const h = s1 * s1 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * s2 * s2;
+      const h =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
       return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
     }
 
-    // Optimizes intermediate stops with 2-opt while keeping start (and hotel return at end if roundtrip)
     function optimizeStopsOrder(stops) {
       if (stops.length <= 3) return stops.slice();
       const isRoundtrip = stops[stops.length - 1].name === stops[0].name;
@@ -80,8 +82,8 @@
         improved = false;
         for (let i = startIdx; i < endIdx; i++) {
           for (let j = i + 1; j <= endIdx; j++) {
-            const before = distMeters(route[i - 1], route[i]) + distMeters(route[j], route[j + 1] || route[j]);
-            const after = distMeters(route[i - 1], route[j]) + distMeters(route[i], route[j + 1] || route[i]);
+            const before = haversineMeters(route[i - 1], route[i]) + haversineMeters(route[j], route[j + 1] || route[j]);
+            const after = haversineMeters(route[i - 1], route[j]) + haversineMeters(route[i], route[j + 1] || route[i]);
             if (after + 1 < before) {
               const slice = route.slice(i, j + 1).reverse();
               route.splice(i, j - i + 1, ...slice);
@@ -100,40 +102,51 @@
       for (let i = 0; i < stops.length - 1; i++) {
         const a = stops[i];
         const b = stops[i + 1];
+        const directM = haversineMeters(a, b);
+
+        if (routeMode === "direct") {
+          const line = L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
+            color: ROUTE_COLOR, weight: 4, opacity: 0.9
+          }).bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (directa)`).addTo(map);
+          window.routeLayers.push(line);
+          continue;
+        }
+
         const coords = `${a.lng},${a.lat};${b.lng},${b.lat}`;
         const url = `https://router.project-osrm.org/route/v1/foot/${coords}?overview=full&geometries=geojson&steps=false`;
 
         try {
-          let geom = osrmCache.get(coords);
-          if (!geom) {
+          let entry = osrmCache.get(coords);
+          if (!entry) {
             const res = await fetch(url);
             if (!res.ok) throw new Error(`OSRM ${res.status}`);
             const data = await res.json();
-            geom = data && data.routes && data.routes[0] && data.routes[0].geometry;
-            if (!geom) throw new Error("Sin geometria");
-            osrmCache.set(coords, geom);
+            const route = data && data.routes && data.routes[0];
+            if (!route || !route.geometry) throw new Error("Sin geometria");
+            entry = { geometry: route.geometry, distance: route.distance || 0 };
+            osrmCache.set(coords, entry);
           }
 
-          const line = L.geoJSON(geom, {
+          if (entry.distance > 0 && entry.distance > directM * 1.8) {
+            throw new Error("Rodeo detectado");
+          }
+
+          const line = L.geoJSON(entry.geometry, {
             style: { color: ROUTE_COLOR, weight: 5, opacity: 0.92 }
-          })
-            .bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (a pie)`)
-            .addTo(map);
+          }).bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (a pie)`).addTo(map);
           window.routeLayers.push(line);
         } catch (_) {
-          const fallback = L.polyline(
-            [[a.lat, a.lng], [b.lat, b.lng]],
-            { color: ROUTE_COLOR, weight: 4, opacity: 0.8, dashArray: "6, 8" }
-          )
-            .bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (aprox. a pie)`)
-            .addTo(map);
+          const fallback = L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
+            color: ROUTE_COLOR, weight: 4, opacity: 0.8, dashArray: "6, 8"
+          }).bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (tramo limpio)`).addTo(map);
           window.routeLayers.push(fallback);
         }
       }
     }
 
     async function renderDay(dayNumber) {
-      const rawStops = ITINERARY_DATA.filter(item => item.day === Number(dayNumber));
+      currentDay = Number(dayNumber);
+      const rawStops = ITINERARY_DATA.filter(item => item.day === currentDay);
       const stops = optimizeStopsOrder(rawStops);
       stopsLayer.clearLayers();
       const listEl = document.getElementById("stops-list");
@@ -176,7 +189,7 @@
       map.fitBounds(currentBounds, { padding: [30, 30] });
 
       document.getElementById("day-meta").textContent =
-        `Dia ${dayNumber} (${stops[0].date}) | ${stops.length} paradas | ${totalMinutes} min acumulados | Solo a pie`;
+        `Dia ${currentDay} (${stops[0].date}) | ${stops.length} paradas | ${totalMinutes} min acumulados | Solo a pie`;
 
       await drawRoute(stops);
     }
@@ -193,6 +206,12 @@
     daySelect.addEventListener("change", e => renderDay(e.target.value));
     document.getElementById("fit-btn").addEventListener("click", () => {
       if (currentBounds) map.fitBounds(currentBounds, { padding: [30, 30] });
+    });
+    document.getElementById("mode-btn").addEventListener("click", e => {
+      routeMode = routeMode === "streets" ? "direct" : "streets";
+      e.currentTarget.textContent = routeMode === "streets" ? "Ruta: Calles (anti-rodeo)" : "Ruta: Directa";
+      e.currentTarget.classList.toggle("active", routeMode === "streets");
+      renderDay(currentDay);
     });
 
     renderDay(uniqueDays[0] || 1);
