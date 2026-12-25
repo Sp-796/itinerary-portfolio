@@ -34,7 +34,7 @@
       font-size: 13px;
       border: 2px solid #ffffff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
-      transform: translate(-14px, -14px);
+      transform: translate(0, 0);
     }
     .pin-start { background: #16a34a; }
     .pin-stop { background: #1d4ed8; }
@@ -63,7 +63,7 @@
       <label for="day-select">Dia:</label>
       <select id="day-select"></select>
       <button id="fit-btn" type="button">Centrar ruta</button>
-      <button id="mode-btn" type="button" class="active">Ruta: Calles (anti-rodeo)</button>
+      <button id="mode-btn" type="button" class="active">Ruta: Calles</button>
       <div id="day-meta" class="meta">Cargando...</div>
     </div>
     <div class="content">
@@ -161,10 +161,6 @@
             osrmCache.set(coords, entry);
           }
 
-          if (entry.distance > 0 && entry.distance > directM * 1.35) {
-            throw new Error("Rodeo detectado");
-          }
-
           const line = L.geoJSON(entry.geometry, {
             style: { color: ROUTE_COLOR, weight: 5, opacity: 0.92 }
           }).bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (a pie)`).addTo(map);
@@ -172,7 +168,7 @@
         } catch (_) {
           const fallback = L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
             color: ROUTE_COLOR, weight: 4, opacity: 0.8, dashArray: "6, 8"
-          }).bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (tramo limpio)`).addTo(map);
+          }).bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (a pie)`).addTo(map);
           window.routeLayers.push(fallback);
         }
       }
@@ -196,7 +192,7 @@
           className: "",
           html: `<div class="pin-marker ${idx === 0 ? "pin-start" : "pin-stop"}">${idx + 1}</div>`,
           iconSize: [28, 28],
-          iconAnchor: [0, 0]
+          iconAnchor: [14, 14]
         });
         const marker = L.marker([stop.lat, stop.lng], { icon: pinIcon })
           .bindPopup(`<strong>${idx + 1}. ${stop.name}</strong><br>Hora: ${stop.time} | Modo: walking | Tramo: ${stop.duration_min} min<br><small>${stop.address}</small><br><small>${stop.notes}</small>`)
@@ -246,7 +242,7 @@
     });
     document.getElementById("mode-btn").addEventListener("click", e => {
       routeMode = routeMode === "streets" ? "direct" : "streets";
-      e.currentTarget.textContent = routeMode === "streets" ? "Ruta: Calles (anti-rodeo)" : "Ruta: Directa";
+      e.currentTarget.textContent = routeMode === "streets" ? "Ruta: Calles" : "Ruta: Directa";
       e.currentTarget.classList.toggle("active", routeMode === "streets");
       renderDay(currentDay);
     });
