@@ -21,6 +21,40 @@
     .stop-title { font-weight: bold; margin-bottom: 2px; }
     .stop-sub { font-size: 12px; color: #4b5563; }
     @media (max-width: 768px) { .content { flex-direction: column; } #map { height: 58vh; } .sidebar { width: 100%; height: 42vh; border-left: none; border-top: 1px solid #e5e7eb; } }
+  
+    .pin-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+      transform: translate(-14px, -14px);
+    }
+    .pin-start { background: #16a34a; }
+    .pin-stop { background: #1d4ed8; }
+    .stop-card { display: flex; gap: 10px; align-items: flex-start; }
+    .stop-badge {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .stop-badge.start { background: #16a34a; }
+    .stop-body { flex: 1; min-width: 0; }
+
   </style>
 </head>
 <body>
@@ -158,13 +192,13 @@
       const totalMinutes = stops.reduce((acc, s) => acc + (Number(s.duration_min) || 0), 0);
 
       stops.forEach((stop, idx) => {
-        const marker = L.circleMarker([stop.lat, stop.lng], {
-          radius: 9,
-          color: "#111827",
-          weight: 2,
-          fillColor: idx === 0 ? "#16a34a" : ROUTE_COLOR,
-          fillOpacity: 0.95
-        })
+        const pinIcon = L.divIcon({
+          className: "",
+          html: `<div class="pin-marker ${idx === 0 ? "pin-start" : "pin-stop"}">${idx + 1}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [0, 0]
+        });
+        const marker = L.marker([stop.lat, stop.lng], { icon: pinIcon })
           .bindPopup(`<strong>${idx + 1}. ${stop.name}</strong><br>Hora: ${stop.time} | Modo: walking | Tramo: ${stop.duration_min} min<br><small>${stop.address}</small><br><small>${stop.notes}</small>`)
           .addTo(stopsLayer);
 
@@ -174,9 +208,12 @@
         const card = document.createElement("div");
         card.className = "stop-card";
         card.innerHTML = `
-          <div class="stop-title">${idx + 1}. ${stop.name}</div>
-          <div class="stop-sub">${stop.date} ${stop.time} &middot; ${stop.duration_min} min &middot; walking</div>
-          <div class="stop-sub">${stop.address}</div>
+          <div class="stop-badge ${idx === 0 ? "start" : ""}">${idx + 1}</div>
+          <div class="stop-body">
+            <div class="stop-title">${stop.name}</div>
+            <div class="stop-sub">${stop.date} ${stop.time} &middot; ${stop.duration_min} min &middot; walking</div>
+            <div class="stop-sub">${stop.address}</div>
+          </div>
         `;
         card.addEventListener("click", () => {
           map.setView([stop.lat, stop.lng], 16);
