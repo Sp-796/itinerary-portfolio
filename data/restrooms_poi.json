@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mad-sol",
+    "city": "Madrid",
+    "name": "Apoyo zona Sol / Arenal",
+    "lat": 40.4169,
+    "lng": -3.7035,
+    "notes": "Confirmar acceso o consumo en sitio."
+  },
+  {
+    "id": "mad-retiro",
+    "city": "Madrid",
+    "name": "Banos Parque del Retiro (ref.)",
+    "lat": 40.4153,
+    "lng": -3.6845,
+    "notes": "Revisar horario del parque."
+  },
+  {
+    "id": "mad-bernabeu",
+    "city": "Madrid",
+    "name": "Apoyo zona Bernabeu",
+    "lat": 40.4531,
+    "lng": -3.6883,
+    "notes": "Verificar acceso en dias de partido."
+  },
+  {
+    "id": "rom-vaticano",
+    "city": "Roma",
+    "name": "Apoyo entorno Vaticano",
+    "lat": 41.9065,
+    "lng": 12.4536,
+    "notes": "Confirmar si es de pago o solo clientes."
+  },
+  {
+    "id": "rom-coliseo",
+    "city": "Roma",
+    "name": "Apoyo entorno Coliseo",
+    "lat": 41.8902,
+    "lng": 12.4922,
+    "notes": "Verificar disponibilidad al llegar."
+  }
+]

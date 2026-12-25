@@ -1,145 +1,264 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Itinerario Madrid y Roma por Dia</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<html lang="es"> <!-- Idioma del documento en espanol -->
+<head> <!-- Cabecera con metadatos y recursos externos -->
+  <meta charset="utf-8" /> <!-- Codificacion UTF-8 para caracteres especiales -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Adaptacion movil -->
+  <title>Itinerario Madrid y Roma - Modo Peatonal</title> <!-- Titulo en la pestana del navegador -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /> <!-- Estilos base de Leaflet -->
   <style>
-    :root {
-      --bg: #0b1120; --surface: #111827; --card: #1e293b;
-      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
-      --warn: #f59e0b; --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
-    h1 { margin: 0; font-size: 1.25rem; }
-    .meta { color: var(--muted); font-size: 0.85rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; }
-    .tab.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
-    .kpi span { display: block; color: var(--muted); font-size: 0.78rem; }
-    .kpi strong { font-size: 1.05rem; }
-    .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .timeline { display: grid; gap: 8px; max-height: 540px; overflow: auto; padding-right: 4px; }
-    .stop { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-    .badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #0f172a; color: var(--accent); white-space: nowrap; }
-    .links { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .links a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); padding: 4px 8px; border-radius: 7px; font-size: 0.8rem; }
-    #map { height: 500px; border-radius: 12px; border: 1px solid var(--border); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>Itinerario Madrid y Roma (14 Dias)</h1>
-        <div class="meta" id="subtitle"></div>
-      </div>
-      <div class="tabs" id="tabs"></div>
-    </header>
-    <div class="kpis" id="kpis"></div>
-    <div class="grid">
-      <div class="timeline" id="timeline"></div>
-      <div>
-        <div id="map"></div>
-        <div class="meta" id="routeStatus" style="margin-top:6px;"></div>
-      </div>
-    </div>
-  </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    const DATA = {"1": [{"day": 1, "date": "2026-12-30", "time": "13:16", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 1, "date": "2026-12-30", "time": "13:26", "duration_min": 10, "meters": 748, "mode": "walking", "name": "Palacio Real", "lat": 40.418, "lng": -3.7144, "address": "Calle de Bailen, s/n, 28071 Madrid", "notes": "748 m desde parada anterior (duracion_min=tramo); Entrada reservada 13:30"}, {"day": 1, "date": "2026-12-30", "time": "13:29", "duration_min": 3, "meters": 191, "mode": "walking", "name": "Catedral de la Almudena", "lat": 40.4155, "lng": -3.7147, "address": "Calle de Bailen, 10, 28013 Madrid", "notes": "191 m desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:37", "duration_min": 8, "meters": 538, "mode": "walking", "name": "Mercado de San Miguel", "lat": 40.4155, "lng": -3.7093, "address": "Plaza de San Miguel, s/n, 28005 Madrid", "notes": "538 m desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:42", "duration_min": 5, "meters": 326, "mode": "walking", "name": "Plaza Mayor", "lat": 40.4155, "lng": -3.7074, "address": "Plaza Mayor, 28012 Madrid", "notes": "326 m desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:48", "duration_min": 6, "meters": 391, "mode": "walking", "name": "Puerta del Sol", "lat": 40.4168, "lng": -3.7038, "address": "Puerta del Sol, 28013 Madrid", "notes": "391 m desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:52", "duration_min": 4, "meters": 234, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "234 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "2": [{"day": 2, "date": "2026-12-31", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 2, "date": "2026-12-31", "time": "09:06", "duration_min": 6, "meters": 415, "mode": "walking", "name": "Gran Via (Plaza de Callao)", "lat": 40.42, "lng": -3.7052, "address": "Plaza de Callao, 28013 Madrid", "notes": "415 m desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "09:18", "duration_min": 12, "meters": 860, "mode": "walking", "name": "Barrio de las Letras (Plaza de Santa Ana)", "lat": 40.4146, "lng": -3.6996, "address": "Plaza de Santa Ana, 28012 Madrid", "notes": "860 m desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "09:34", "duration_min": 16, "meters": 1146, "mode": "walking", "name": "Museo del Prado", "lat": 40.4138, "lng": -3.6921, "address": "Calle de Ruiz de Alarcon, 23, 28014 Madrid", "notes": "1146 m desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "09:46", "duration_min": 12, "meters": 836, "mode": "walking", "name": "Museo Reina Sofia", "lat": 40.4079, "lng": -3.6943, "address": "Calle de Santa Isabel, 52, 28012 Madrid", "notes": "836 m desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "10:29", "duration_min": 43, "meters": 3169, "mode": "transit", "name": "Templo de Debod", "lat": 40.4238, "lng": -3.7178, "address": "Calle Ferraz, 1, 28008 Madrid", "notes": "3169 m desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "10:50", "duration_min": 21, "meters": 1520, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "1520 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "3": [{"day": 3, "date": "2027-01-01", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 3, "date": "2027-01-01", "time": "09:18", "duration_min": 18, "meters": 1319, "mode": "walking", "name": "Plaza de Cibeles", "lat": 40.4192, "lng": -3.6927, "address": "Plaza de Cibeles, 28014 Madrid", "notes": "1319 m desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "09:23", "duration_min": 5, "meters": 334, "mode": "walking", "name": "Puerta de Alcala", "lat": 40.4203, "lng": -3.6885, "address": "Plaza de la Independencia, 28001 Madrid", "notes": "334 m desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "09:34", "duration_min": 11, "meters": 754, "mode": "walking", "name": "Parque del Retiro (estanque)", "lat": 40.4153, "lng": -3.6838, "address": "Plaza de la Independencia, 7, 28001 Madrid", "notes": "754 m desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "10:12", "duration_min": 38, "meters": 2846, "mode": "transit", "name": "Plaza de Espana", "lat": 40.4238, "lng": -3.7124, "address": "Plaza de Espana, 28008 Madrid", "notes": "2846 m desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "10:25", "duration_min": 13, "meters": 948, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "948 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "4": [{"day": 4, "date": "2027-01-02", "time": "10:27", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 4, "date": "2027-01-02", "time": "10:35", "duration_min": 8, "meters": 584, "mode": "walking", "name": "Calle San Bernardo 5, oficina Yellow Tours / Big Bus", "lat": 40.4231, "lng": -3.7036, "address": "Calle de San Bernardo, 5-7, 28013 Madrid", "notes": "584 m desde parada anterior (duracion_min=tramo); Salida excursion a Toledo 11:00"}, {"day": 4, "date": "2027-01-02", "time": "10:43", "duration_min": 8, "meters": 584, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "584 m desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion"}], "5": [{"day": 5, "date": "2027-01-03", "time": "12:44", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 5, "date": "2027-01-03", "time": "13:50", "duration_min": 66, "meters": 4879, "mode": "transit", "name": "Estadio Santiago Bernabeu", "lat": 40.4531, "lng": -3.6883, "address": "Av. de Concha Espina, 1, 28036 Madrid", "notes": "4879 m desde parada anterior (duracion_min=tramo); Partido 16:15; tramo largo"}, {"day": 5, "date": "2027-01-03", "time": "14:56", "duration_min": 66, "meters": 4879, "mode": "transit", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "4879 m desde parada anterior (duracion_min=tramo); Regreso estimado tras partido"}], "6": [{"day": 6, "date": "2027-01-04", "time": "09:14", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 6, "date": "2027-01-04", "time": "09:40", "duration_min": 26, "meters": 1923, "mode": "transit", "name": "Paseo de la Castellana (Plaza de Colon)", "lat": 40.426, "lng": -3.6882, "address": "Plaza de Colon, 28001 Madrid", "notes": "1923 m desde parada anterior (duracion_min=tramo)"}, {"day": 6, "date": "2027-01-04", "time": "10:25", "duration_min": 45, "meters": 3357, "mode": "transit", "name": "Av. de Concha Espina 1 (Tour Bernabeu)", "lat": 40.453, "lng": -3.6885, "address": "Av. de Concha Espina, 1, 28036 Madrid", "notes": "3357 m desde parada anterior (duracion_min=tramo); Tour Bernabeu 10:30"}, {"day": 6, "date": "2027-01-04", "time": "11:31", "duration_min": 66, "meters": 4925, "mode": "transit", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "4925 m desde parada anterior (duracion_min=tramo); Regreso estimado; tramo largo"}], "7": [{"day": 7, "date": "2027-01-05", "time": "07:27", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 7, "date": "2027-01-05", "time": "07:35", "duration_min": 8, "meters": 584, "mode": "walking", "name": "Calle San Bernardo 5, oficina Yellow Tours / Big Bus", "lat": 40.4231, "lng": -3.7036, "address": "Calle de San Bernardo, 5-7, 28013 Madrid", "notes": "584 m desde parada anterior (duracion_min=tramo); Salida excursion Segovia-Avila 07:45/08:00"}, {"day": 7, "date": "2027-01-05", "time": "07:43", "duration_min": 8, "meters": 584, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "584 m desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion"}], "8": [{"day": 8, "date": "2027-01-06", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 8, "date": "2027-01-06", "time": "09:16", "duration_min": 16, "meters": 1181, "mode": "walking", "name": "Mercado de San Anton", "lat": 40.4247, "lng": -3.6974, "address": "Calle de Augusto Figueroa, 24, 28004 Madrid", "notes": "1181 m desde parada anterior (duracion_min=tramo)"}, {"day": 8, "date": "2027-01-06", "time": "09:18", "duration_min": 2, "meters": 86, "mode": "walking", "name": "Chueca (Plaza de Chueca)", "lat": 40.4229, "lng": -3.6975, "address": "Plaza de Chueca, 28004 Madrid", "notes": "86 m desde parada anterior (duracion_min=tramo)"}, {"day": 8, "date": "2027-01-06", "time": "09:31", "duration_min": 13, "meters": 957, "mode": "walking", "name": "Malasana (Plaza del Dos de Mayo)", "lat": 40.4265, "lng": -3.7035, "address": "Plaza del Dos de Mayo, 28004 Madrid", "notes": "957 m desde parada anterior (duracion_min=tramo)"}, {"day": 8, "date": "2027-01-06", "time": "09:51", "duration_min": 20, "meters": 1433, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "1433 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "9": [{"day": 9, "date": "2027-01-07", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 9, "date": "2027-01-07", "time": "09:08", "duration_min": 8, "meters": 564, "mode": "transit", "name": "Monti (Piazza della Madonna dei Monti)", "lat": 41.8941, "lng": 12.4875, "address": "Piazza della Madonna dei Monti, 00184 Roma", "notes": "564 m desde parada anterior (duracion_min=tramo); Traslado Madrid->Roma: hora estimada"}, {"day": 9, "date": "2027-01-07", "time": "09:19", "duration_min": 11, "meters": 813, "mode": "walking", "name": "Santa Maria Maggiore", "lat": 41.8986, "lng": 12.4996, "address": "Piazza di Santa Maria Maggiore, 00185 Roma", "notes": "813 m desde parada anterior (duracion_min=tramo)"}, {"day": 9, "date": "2027-01-07", "time": "09:39", "duration_min": 20, "meters": 1462, "mode": "walking", "name": "Fori Imperiali", "lat": 41.8947, "lng": 12.4853, "address": "Via dei Fori Imperiali, 00186 Roma", "notes": "1462 m desde parada anterior (duracion_min=tramo)"}, {"day": 9, "date": "2027-01-07", "time": "09:53", "duration_min": 14, "meters": 1028, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "1028 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "10": [{"day": 10, "date": "2027-01-08", "time": "08:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora confirmada en archivo"}, {"day": 10, "date": "2027-01-08", "time": "08:50", "duration_min": 50, "meters": 3708, "mode": "transit", "name": "Via Leone IV 22, retiro de entradas Vaticano", "lat": 41.9048, "lng": 12.4532, "address": "Via Leone IV, 22, 00192 Roma", "notes": "3708 m desde parada anterior (duracion_min=tramo); Salida 30 min antes de entrada 09:00"}, {"day": 10, "date": "2027-01-08", "time": "08:56", "duration_min": 6, "meters": 396, "mode": "walking", "name": "Museos Vaticanos (entrada)", "lat": 41.9065, "lng": 12.4536, "address": "Viale Vaticano, 00165 Roma", "notes": "396 m desde parada anterior (duracion_min=tramo)"}, {"day": 10, "date": "2027-01-08", "time": "09:09", "duration_min": 13, "meters": 965, "mode": "walking", "name": "Plaza de San Pedro", "lat": 41.9022, "lng": 12.4571, "address": "Piazza San Pietro, 00120 Citta del Vaticano", "notes": "965 m desde parada anterior (duracion_min=tramo)"}, {"day": 10, "date": "2027-01-08", "time": "09:23", "duration_min": 14, "meters": 978, "mode": "walking", "name": "Castel Sant'Angelo", "lat": 41.9031, "lng": 12.4663, "address": "Lungotevere Castello, 50, 00193 Roma", "notes": "978 m desde parada anterior (duracion_min=tramo)"}, {"day": 10, "date": "2027-01-08", "time": "10:01", "duration_min": 38, "meters": 2796, "mode": "transit", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "2796 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "11": [{"day": 11, "date": "2027-01-09", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 11, "date": "2027-01-09", "time": "09:17", "duration_min": 17, "meters": 1252, "mode": "walking", "name": "Plaza de Espana (Piazza di Spagna)", "lat": 41.9057, "lng": 12.4823, "address": "Piazza di Spagna, 00187 Roma", "notes": "1252 m desde parada anterior (duracion_min=tramo); Hora de llegada no consta; salida 09:00"}, {"day": 11, "date": "2027-01-09", "time": "09:26", "duration_min": 9, "meters": 629, "mode": "walking", "name": "Fontana di Trevi", "lat": 41.9009, "lng": 12.4833, "address": "Piazza di Trevi, 00187 Roma", "notes": "629 m desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "09:35", "duration_min": 9, "meters": 655, "mode": "walking", "name": "Panteon", "lat": 41.8986, "lng": 12.4769, "address": "Piazza della Rotonda, 00186 Roma", "notes": "655 m desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "09:41", "duration_min": 6, "meters": 419, "mode": "walking", "name": "Piazza Navona", "lat": 41.8992, "lng": 12.4731, "address": "Piazza Navona, 00186 Roma", "notes": "419 m desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "09:59", "duration_min": 18, "meters": 1323, "mode": "walking", "name": "Vittoriano", "lat": 41.8955, "lng": 12.4829, "address": "Piazza Venezia, 00186 Roma", "notes": "1323 m desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "10:17", "duration_min": 18, "meters": 1337, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "1337 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "12": [{"day": 12, "date": "2027-01-10", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 12, "date": "2027-01-10", "time": "09:28", "duration_min": 28, "meters": 2092, "mode": "walking", "name": "Bocca della Verita", "lat": 41.8886, "lng": 12.4815, "address": "Piazza Bocca della Verita, 18, 00186 Roma", "notes": "2092 m desde parada anterior (duracion_min=tramo)"}, {"day": 12, "date": "2027-01-10", "time": "09:37", "duration_min": 9, "meters": 613, "mode": "walking", "name": "Isla Tiberina", "lat": 41.8899, "lng": 12.4774, "address": "Isola Tiberina, 00186 Roma", "notes": "613 m desde parada anterior (duracion_min=tramo)"}, {"day": 12, "date": "2027-01-10", "time": "09:48", "duration_min": 11, "meters": 824, "mode": "walking", "name": "Trastevere (Santa Maria in Trastevere)", "lat": 41.8892, "lng": 12.4696, "address": "Piazza di Santa Maria in Trastevere, 00153 Roma", "notes": "824 m desde parada anterior (duracion_min=tramo)"}, {"day": 12, "date": "2027-01-10", "time": "10:26", "duration_min": 38, "meters": 2806, "mode": "transit", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "2806 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "13": [{"day": 13, "date": "2027-01-11", "time": "10:36", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora confirmada en archivo"}, {"day": 13, "date": "2027-01-11", "time": "10:50", "duration_min": 14, "meters": 1020, "mode": "walking", "name": "Via del Colosseo 27, retiro de entradas", "lat": 41.8902, "lng": 12.4933, "address": "Via del Colosseo, 27, 00184 Roma", "notes": "1020 m desde parada anterior (duracion_min=tramo); Llegada prevista 11:00"}, {"day": 13, "date": "2027-01-11", "time": "10:54", "duration_min": 4, "meters": 248, "mode": "walking", "name": "Coliseo", "lat": 41.8902, "lng": 12.4922, "address": "Piazza del Colosseo, 1, 00184 Roma", "notes": "248 m desde parada anterior (duracion_min=tramo)"}, {"day": 13, "date": "2027-01-11", "time": "11:01", "duration_min": 7, "meters": 485, "mode": "walking", "name": "Foro Romano (Largo della Salara Vecchia)", "lat": 41.8925, "lng": 12.4853, "address": "Largo della Salara Vecchia, 5/6, 00186 Roma", "notes": "485 m desde parada anterior (duracion_min=tramo)"}, {"day": 13, "date": "2027-01-11", "time": "11:12", "duration_min": 11, "meters": 787, "mode": "walking", "name": "Palatino (Via di San Gregorio 30)", "lat": 41.8864, "lng": 12.4868, "address": "Via di San Gregorio, 30, 00186 Roma", "notes": "787 m desde parada anterior (duracion_min=tramo)"}, {"day": 13, "date": "2027-01-11", "time": "11:33", "duration_min": 21, "meters": 1552, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "1552 m desde parada anterior (duracion_min=tramo); Regreso al hotel"}], "14": [{"day": 14, "date": "2027-01-12", "time": "09:00", "duration_min": 0, "meters": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 14, "date": "2027-01-12", "time": "09:17", "duration_min": 17, "meters": 1262, "mode": "walking", "name": "Capitolio / Piazza del Campidoglio", "lat": 41.8933, "lng": 12.4828, "address": "Piazza del Campidoglio, 00186 Roma", "notes": "1262 m desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:27", "duration_min": 10, "meters": 693, "mode": "walking", "name": "Mercados de Trajano", "lat": 41.8955, "lng": 12.4868, "address": "Via IV Novembre, 94, 00187 Roma", "notes": "693 m desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:37", "duration_min": 10, "meters": 734, "mode": "walking", "name": "Foro de Cesar", "lat": 41.8937, "lng": 12.4845, "address": "Via dei Fori Imperiali, 00186 Roma", "notes": "734 m desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:50", "duration_min": 13, "meters": 903, "mode": "walking", "name": "Vittoriano", "lat": 41.8955, "lng": 12.4829, "address": "Piazza Venezia, 00186 Roma", "notes": "903 m desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "10:08", "duration_min": 18, "meters": 1337, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "1337 m desde parada anterior (duracion_min=tramo); Regreso al hotel; ultimo dia"}]};
-    const days = Object.keys(DATA).sort((a, b) => Number(a) - Number(b));
-    let activeDay = "1";
-    let routeLayer = null;
-    const markers = L.layerGroup();
+    * { box-sizing: border-box; } /* Incluye padding y borde en el ancho total */
+    html, body { margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif; background: #f4f6f8; color: #1f2937; } /* Ocupa toda la pantalla */
+    .app { display: flex; flex-direction: column; height: 100%; } /* Contenedor vertical */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #111827; color: #ffffff; } /* Barra superior */
+    .toolbar label { font-size: 13px; font-weight: bold; } /* Etiqueta del selector */
+    .toolbar select, .toolbar button { padding: 6px 10px; border-radius: 6px; border: 1px solid #374151; background: #1f2937; color: #ffffff; cursor: pointer; font-size: 13px; } /* Controles */
+    .toolbar button.active { background: #0d9488; border-color: #0f766e; } /* Estado activo para boton de banos */
+    .meta { margin-left: auto; font-size: 12px; color: #d1d5db; } /* Resumen de dia y distancia */
+    .content { display: flex; flex: 1; min-height: 0; } /* Area principal */
+    #map { flex: 1; height: 100%; } /* Lienzo del mapa */
+    .sidebar { width: 320px; max-width: 100%; overflow-y: auto; background: #ffffff; border-left: 1px solid #e5e7eb; padding: 12px; } /* Lista de paradas */
+    .stop-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; } /* Tarjeta de parada */
+    .stop-title { font-weight: bold; margin-bottom: 2px; } /* Nombre de parada */
+    .stop-sub { font-size: 12px; color: #4b5563; } /* Hora, duracion y direccion */
+    .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 11px; } /* Leyenda de colores */
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; background: #f9fafb; border: 1px solid #e5e7eb; padding: 2px 6px; border-radius: 4px; } /* Chip de tramo */
+    .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } /* Muestra de color */
+    .toilet-pin { font-size: 18px; line-height: 24px; text-align: center; background: #ffffff; border: 2px solid #0f766e; border-radius: 50%; } /* Icono de bano */
+    @media (max-width: 768px) { .content { flex-direction: column; } #map { height: 58vh; } .sidebar { width: 100%; height: 42vh; border-left: none; border-top: 1px solid #e5e7eb; } } /* Ajuste movil */
+  </style> <!-- Fin de estilos -->
+</head> <!-- Fin de cabecera -->
+<body> <!-- Cuerpo principal -->
+  <div class="app"> <!-- Contenedor general -->
+    <div class="toolbar"> <!-- Barra de controles superiores -->
+      <label for="day-select">Dia:</label> <!-- Etiqueta del selector de dia -->
+      <select id="day-select"></select> <!-- Selector poblado por JS con dias 1 a 14 -->
+      <button id="fit-btn" type="button">Centrar ruta</button> <!-- Reencuadra el mapa al dia actual -->
+      <button id="toggle-toilets" type="button">Banos: OFF</button> <!-- Activa o desactiva capa de banos -->
+      <div id="day-meta" class="meta">Cargando...</div> <!-- Texto informativo del dia -->
+    </div> <!-- Fin barra superior -->
+    <div class="content"> <!-- Contenedor mapa + panel lateral -->
+      <div id="map"></div> <!-- Contenedor donde Leaflet monta el mapa -->
+      <aside class="sidebar"> <!-- Panel lateral de tramos y paradas -->
+        <div id="route-legend" class="legend"></div> <!-- Leyenda de colores por tramo -->
+        <div id="stops-list"></div> <!-- Listado cronologico del dia -->
+      </aside> <!-- Fin panel lateral -->
+    </div> <!-- Fin contenedor principal -->
+  </div> <!-- Fin contenedor general -->
 
-    const map = L.map("map").setView([40.4172, -3.7064], 13);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap"
-    }).addTo(map);
-    markers.addTo(map);
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> <!-- Libreria Leaflet -->
+  <script> // Inicio de logica de la aplicacion
+    // Datos embebidos del itinerario (73 filas, modo peatonal walking)
+    const ITINERARY_DATA = [{"day": 1, "date": "2026-12-30", "time": "13:16", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 1, "date": "2026-12-30", "time": "13:20", "duration_min": 4, "mode": "walking", "name": "Puerta del Sol", "lat": 40.4168, "lng": -3.7038, "address": "Puerta del Sol, 28013 Madrid", "notes": "225 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:26", "duration_min": 6, "mode": "walking", "name": "Plaza Mayor", "lat": 40.4155, "lng": -3.7074, "address": "Plaza Mayor, 28012 Madrid", "notes": "337 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:29", "duration_min": 3, "mode": "walking", "name": "Mercado de San Miguel", "lat": 40.4155, "lng": -3.7093, "address": "Plaza de San Miguel, s/n, 28005 Madrid", "notes": "161 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:37", "duration_min": 8, "mode": "walking", "name": "Catedral de la Almudena", "lat": 40.4155, "lng": -3.7147, "address": "Calle de Bailen, 10, 28013 Madrid", "notes": "457 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 1, "date": "2026-12-30", "time": "13:42", "duration_min": 5, "mode": "walking", "name": "Palacio Real", "lat": 40.418, "lng": -3.7144, "address": "Calle de Bailen, s/n, 28071 Madrid", "notes": "279 m a pie desde parada anterior (duracion_min=tramo); Entrada reservada 13:30"}, {"day": 1, "date": "2026-12-30", "time": "13:54", "duration_min": 12, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "683 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 2, "date": "2026-12-31", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 2, "date": "2026-12-31", "time": "09:11", "duration_min": 11, "mode": "walking", "name": "Barrio de las Letras (Plaza de Santa Ana)", "lat": 40.4146, "lng": -3.6996, "address": "Plaza de Santa Ana, 28012 Madrid", "notes": "644 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "09:26", "duration_min": 15, "mode": "walking", "name": "Museo Reina Sofia", "lat": 40.4079, "lng": -3.6943, "address": "Calle de Santa Isabel, 52, 28012 Madrid", "notes": "870 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "09:38", "duration_min": 12, "mode": "walking", "name": "Museo del Prado", "lat": 40.4138, "lng": -3.6921, "address": "Calle de Ruiz de Alarcon, 23, 28014 Madrid", "notes": "682 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "10:01", "duration_min": 23, "mode": "walking", "name": "Gran Via (Plaza de Callao)", "lat": 40.42, "lng": -3.7052, "address": "Plaza de Callao, 28013 Madrid", "notes": "1306 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "10:21", "duration_min": 20, "mode": "walking", "name": "Templo de Debod", "lat": 40.4238, "lng": -3.7178, "address": "Calle Ferraz, 1, 28008 Madrid", "notes": "1147 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 2, "date": "2026-12-31", "time": "10:42", "duration_min": 21, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "1212 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 3, "date": "2027-01-01", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 3, "date": "2027-01-01", "time": "09:33", "duration_min": 33, "mode": "walking", "name": "Parque del Retiro (estanque)", "lat": 40.4153, "lng": -3.6838, "address": "Plaza de la Independencia, 7, 28001 Madrid", "notes": "1925 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "09:45", "duration_min": 12, "mode": "walking", "name": "Puerta de Alcala", "lat": 40.4203, "lng": -3.6885, "address": "Plaza de la Independencia, 28001 Madrid", "notes": "684 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "09:52", "duration_min": 7, "mode": "walking", "name": "Plaza de Cibeles", "lat": 40.4192, "lng": -3.6927, "address": "Plaza de Cibeles, 28014 Madrid", "notes": "376 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "10:22", "duration_min": 30, "mode": "walking", "name": "Plaza de Espana", "lat": 40.4238, "lng": -3.7124, "address": "Plaza de Espana, 28008 Madrid", "notes": "1744 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 3, "date": "2027-01-01", "time": "10:37", "duration_min": 15, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "893 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 4, "date": "2027-01-02", "time": "10:27", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 4, "date": "2027-01-02", "time": "10:39", "duration_min": 12, "mode": "walking", "name": "Calle San Bernardo 5, oficina Yellow Tours / Big Bus", "lat": 40.4231, "lng": -3.7036, "address": "Calle de San Bernardo, 5-7, 28013 Madrid", "notes": "698 m a pie desde parada anterior (duracion_min=tramo); Salida excursion a Toledo 11:00"}, {"day": 4, "date": "2027-01-02", "time": "10:51", "duration_min": 12, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "698 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion"}, {"day": 5, "date": "2027-01-03", "time": "12:44", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 5, "date": "2027-01-03", "time": "13:58", "duration_min": 74, "mode": "walking", "name": "Estadio Santiago Bernabeu", "lat": 40.4531, "lng": -3.6883, "address": "Av. de Concha Espina, 1, 28036 Madrid", "notes": "4276 m a pie desde parada anterior (duracion_min=tramo); Partido 16:15; tramo largo"}, {"day": 5, "date": "2027-01-03", "time": "15:12", "duration_min": 74, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "4276 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado tras partido"}, {"day": 6, "date": "2027-01-04", "time": "09:14", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 6, "date": "2027-01-04", "time": "09:46", "duration_min": 32, "mode": "walking", "name": "Paseo de la Castellana (Plaza de Colon)", "lat": 40.426, "lng": -3.6882, "address": "Plaza de Colon, 28001 Madrid", "notes": "1825 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 6, "date": "2027-01-04", "time": "10:38", "duration_min": 52, "mode": "walking", "name": "Av. de Concha Espina 1 (Tour Bernabeu)", "lat": 40.453, "lng": -3.6885, "address": "Av. de Concha Espina, 1, 28036 Madrid", "notes": "3002 m a pie desde parada anterior (duracion_min=tramo); Tour Bernabeu 10:30"}, {"day": 6, "date": "2027-01-04", "time": "11:52", "duration_min": 74, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "4259 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado; tramo largo"}, {"day": 7, "date": "2027-01-05", "time": "07:27", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora confirmada en archivo"}, {"day": 7, "date": "2027-01-05", "time": "07:39", "duration_min": 12, "mode": "walking", "name": "Calle San Bernardo 5, oficina Yellow Tours / Big Bus", "lat": 40.4231, "lng": -3.7036, "address": "Calle de San Bernardo, 5-7, 28013 Madrid", "notes": "698 m a pie desde parada anterior (duracion_min=tramo); Salida excursion Segovia-Avila 07:45/08:00"}, {"day": 7, "date": "2027-01-05", "time": "07:51", "duration_min": 12, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "698 m a pie desde parada anterior (duracion_min=tramo); Regreso estimado al terminar excursion"}, {"day": 8, "date": "2027-01-06", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 8, "date": "2027-01-06", "time": "09:17", "duration_min": 17, "mode": "walking", "name": "Chueca (Plaza de Chueca)", "lat": 40.4229, "lng": -3.6975, "address": "Plaza de Chueca, 28004 Madrid", "notes": "985 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 8, "date": "2027-01-06", "time": "09:20", "duration_min": 3, "mode": "walking", "name": "Mercado de San Anton", "lat": 40.4247, "lng": -3.6974, "address": "Calle de Augusto Figueroa, 24, 28004 Madrid", "notes": "200 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 8, "date": "2027-01-06", "time": "09:30", "duration_min": 10, "mode": "walking", "name": "Malasana (Plaza del Dos de Mayo)", "lat": 40.4265, "lng": -3.7035, "address": "Plaza del Dos de Mayo, 28004 Madrid", "notes": "554 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 8, "date": "2027-01-06", "time": "09:48", "duration_min": 18, "mode": "walking", "name": "Hotel Petit Palace Arenal", "lat": 40.4172, "lng": -3.7064, "address": "Calle del Arenal, 16, 28013 Madrid", "notes": "1063 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 9, "date": "2027-01-07", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 9, "date": "2027-01-07", "time": "09:11", "duration_min": 11, "mode": "walking", "name": "Santa Maria Maggiore", "lat": 41.8986, "lng": 12.4996, "address": "Piazza di Santa Maria Maggiore, 00185 Roma", "notes": "631 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 9, "date": "2027-01-07", "time": "09:30", "duration_min": 19, "mode": "walking", "name": "Monti (Piazza della Madonna dei Monti)", "lat": 41.8941, "lng": 12.4875, "address": "Piazza della Madonna dei Monti, 00184 Roma", "notes": "1120 m a pie desde parada anterior (duracion_min=tramo); Traslado Madrid->Roma: hora estimada"}, {"day": 9, "date": "2027-01-07", "time": "09:33", "duration_min": 3, "mode": "walking", "name": "Fori Imperiali", "lat": 41.8947, "lng": 12.4853, "address": "Via dei Fori Imperiali, 00186 Roma", "notes": "194 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 9, "date": "2027-01-07", "time": "09:46", "duration_min": 13, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "732 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 10, "date": "2027-01-08", "time": "08:00", "duration_min": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora confirmada en archivo"}, {"day": 10, "date": "2027-01-08", "time": "08:50", "duration_min": 50, "mode": "walking", "name": "Plaza de San Pedro", "lat": 41.9022, "lng": 12.4571, "address": "Piazza San Pietro, 00120 Citta del Vaticano", "notes": "2910 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 10, "date": "2027-01-08", "time": "08:58", "duration_min": 8, "mode": "walking", "name": "Via Leone IV 22, retiro de entradas Vaticano", "lat": 41.9048, "lng": 12.4532, "address": "Via Leone IV, 22, 00192 Roma", "notes": "433 m a pie desde parada anterior (duracion_min=tramo); Salida 30 min antes de entrada 09:00"}, {"day": 10, "date": "2027-01-08", "time": "09:01", "duration_min": 3, "mode": "walking", "name": "Museos Vaticanos (entrada)", "lat": 41.9065, "lng": 12.4536, "address": "Viale Vaticano, 00165 Roma", "notes": "192 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 10, "date": "2027-01-08", "time": "09:20", "duration_min": 19, "mode": "walking", "name": "Castel Sant'Angelo", "lat": 41.9031, "lng": 12.4663, "address": "Lungotevere Castello, 50, 00193 Roma", "notes": "1117 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 10, "date": "2027-01-08", "time": "09:58", "duration_min": 38, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "2175 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 11, "date": "2027-01-09", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 11, "date": "2027-01-09", "time": "09:13", "duration_min": 13, "mode": "walking", "name": "Fontana di Trevi", "lat": 41.9009, "lng": 12.4833, "address": "Piazza di Trevi, 00187 Roma", "notes": "750 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "09:22", "duration_min": 9, "mode": "walking", "name": "Plaza de Espana (Piazza di Spagna)", "lat": 41.9057, "lng": 12.4823, "address": "Piazza di Spagna, 00187 Roma", "notes": "540 m a pie desde parada anterior (duracion_min=tramo); Hora de llegada no consta; salida 09:00"}, {"day": 11, "date": "2027-01-09", "time": "09:40", "duration_min": 18, "mode": "walking", "name": "Piazza Navona", "lat": 41.8992, "lng": 12.4731, "address": "Piazza Navona, 00186 Roma", "notes": "1050 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "09:46", "duration_min": 6, "mode": "walking", "name": "Panteon", "lat": 41.8986, "lng": 12.4769, "address": "Piazza della Rotonda, 00186 Roma", "notes": "322 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "09:56", "duration_min": 10, "mode": "walking", "name": "Vittoriano", "lat": 41.8955, "lng": 12.4829, "address": "Piazza Venezia, 00186 Roma", "notes": "605 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 11, "date": "2027-01-09", "time": "10:11", "duration_min": 15, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "848 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 12, "date": "2027-01-10", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 12, "date": "2027-01-10", "time": "09:25", "duration_min": 25, "mode": "walking", "name": "Bocca della Verita", "lat": 41.8886, "lng": 12.4815, "address": "Piazza Bocca della Verita, 18, 00186 Roma", "notes": "1447 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 12, "date": "2027-01-10", "time": "09:31", "duration_min": 6, "mode": "walking", "name": "Isla Tiberina", "lat": 41.8899, "lng": 12.4774, "address": "Isola Tiberina, 00186 Roma", "notes": "369 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 12, "date": "2027-01-10", "time": "09:42", "duration_min": 11, "mode": "walking", "name": "Trastevere (Santa Maria in Trastevere)", "lat": 41.8892, "lng": 12.4696, "address": "Piazza di Santa Maria in Trastevere, 00153 Roma", "notes": "650 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 12, "date": "2027-01-10", "time": "10:19", "duration_min": 37, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "2151 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 13, "date": "2027-01-11", "time": "10:36", "duration_min": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora confirmada en archivo"}, {"day": 13, "date": "2027-01-11", "time": "10:53", "duration_min": 17, "mode": "walking", "name": "Via del Colosseo 27, retiro de entradas", "lat": 41.8902, "lng": 12.4933, "address": "Via del Colosseo, 27, 00184 Roma", "notes": "984 m a pie desde parada anterior (duracion_min=tramo); Llegada prevista 11:00"}, {"day": 13, "date": "2027-01-11", "time": "10:55", "duration_min": 2, "mode": "walking", "name": "Coliseo", "lat": 41.8902, "lng": 12.4922, "address": "Piazza del Colosseo, 1, 00184 Roma", "notes": "91 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 13, "date": "2027-01-11", "time": "11:06", "duration_min": 11, "mode": "walking", "name": "Palatino (Via di San Gregorio 30)", "lat": 41.8864, "lng": 12.4868, "address": "Via di San Gregorio, 30, 00186 Roma", "notes": "615 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 13, "date": "2027-01-11", "time": "11:18", "duration_min": 12, "mode": "walking", "name": "Foro Romano (Largo della Salara Vecchia)", "lat": 41.8925, "lng": 12.4853, "address": "Largo della Salara Vecchia, 5/6, 00186 Roma", "notes": "690 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 13, "date": "2027-01-11", "time": "11:34", "duration_min": 16, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "911 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel"}, {"day": 14, "date": "2027-01-12", "time": "09:00", "duration_min": 0, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "Hora estimada (no consta en archivo original)"}, {"day": 14, "date": "2027-01-12", "time": "09:10", "duration_min": 10, "mode": "walking", "name": "Mercados de Trajano", "lat": 41.8955, "lng": 12.4868, "address": "Via IV Novembre, 94, 00187 Roma", "notes": "580 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:15", "duration_min": 5, "mode": "walking", "name": "Foro de Cesar", "lat": 41.8937, "lng": 12.4845, "address": "Via dei Fori Imperiali, 00186 Roma", "notes": "276 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:18", "duration_min": 3, "mode": "walking", "name": "Capitolio / Piazza del Campidoglio", "lat": 41.8933, "lng": 12.4828, "address": "Piazza del Campidoglio, 00186 Roma", "notes": "148 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:22", "duration_min": 4, "mode": "walking", "name": "Vittoriano", "lat": 41.8955, "lng": 12.4829, "address": "Piazza Venezia, 00186 Roma", "notes": "245 m a pie desde parada anterior (duracion_min=tramo)"}, {"day": 14, "date": "2027-01-12", "time": "09:37", "duration_min": 15, "mode": "walking", "name": "Hotel Virgilio", "lat": 41.899, "lng": 12.492, "address": "Via Palermo, 30, 00184 Roma (Rione Monti)", "notes": "848 m a pie desde parada anterior (duracion_min=tramo); Regreso al hotel; ultimo dia"}]; // Arreglo de paradas por dia
 
-    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    // Paleta de colores distintos para cada tramo hacia el siguiente lugar
+    const ROUTE_COLORS = [ // Colores de alto contraste sobre OSM
+      "#e63946", // Tramo 1: rojo
+      "#1d3557", // Tramo 2: azul marino
+      "#2a9d8f", // Tramo 3: verde azulado
+      "#d97706", // Tramo 4: ambar oscuro
+      "#7c3aed", // Tramo 5: morado
+      "#0284c7", // Tramo 6: azul cielo oscuro
+      "#be185d"  // Tramo 7: fucsia oscuro
+    ]; // Fin de paleta
 
-    function renderTabs() {
-      const el = document.getElementById("tabs");
-      el.innerHTML = days.map(d => `<button class="tab ${d === activeDay ? "active" : ""}" data-d="${d}">Dia ${d}</button>`).join("");
-      el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeDay = b.dataset.d; render(); }));
-    }
+    // Respaldo local de puntos de apoyo de banos si no existe ./data/restrooms_poi.json
+    const FALLBACK_TOILETS = [ // Puntos de referencia en Madrid y Roma
+      { id: "mad-sol", city: "Madrid", name: "Apoyo zona Sol / Arenal", lat: 40.4169, lng: -3.7035, notes: "Confirmar acceso o consumo en sitio." }, // Centro Madrid
+      { id: "mad-retiro", city: "Madrid", name: "Banos Parque del Retiro (ref.)", lat: 40.4153, lng: -3.6845, notes: "Revisar horario del parque." }, // Retiro Madrid
+      { id: "mad-bernabeu", city: "Madrid", name: "Apoyo zona Bernabeu", lat: 40.4531, lng: -3.6883, notes: "Verificar acceso en dias de partido." }, // Bernabeu Madrid
+      { id: "rom-vaticano", city: "Roma", name: "Apoyo entorno Vaticano", lat: 41.9065, lng: 12.4536, notes: "Confirmar si es de pago o solo clientes." }, // Vaticano Roma
+      { id: "rom-coliseo", city: "Roma", name: "Apoyo entorno Coliseo", lat: 41.8902, lng: 12.4922, notes: "Verificar disponibilidad al llegar." } // Coliseo Roma
+    ]; // Fin respaldo banos
 
-    async function drawRoute(stops) {
-      if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
-      const status = document.getElementById("routeStatus");
-      if (stops.length < 2) { status.textContent = "Sin ruta suficiente."; return; }
-      const profile = stops.some(s => s.mode === "transit") ? "driving" : "foot";
-      const coords = stops.map(s => `${s.lng},${s.lat}`).join(";");
-      try {
-        const r = await fetch(`https://router.project-osrm.org/route/v1/${profile}/${coords}?overview=full&geometries=geojson`);
-        const j = await r.json();
-        const route = j?.routes?.[0];
-        if (route) {
-          routeLayer = L.geoJSON(route.geometry, { style: { color: "#38bdf8", weight: 4 } }).addTo(map);
-          status.textContent = `OSRM (${profile}): ${(route.distance / 1000).toFixed(1)} km · ~${Math.round(route.duration / 60)} min`;
-          return;
-        }
-      } catch {}
-      routeLayer = L.polyline(stops.map(s => [s.lat, s.lng]), { color: "#f59e0b", dashArray: "6 6" }).addTo(map);
-      status.textContent = "OSRM sin respuesta: mostrando linea directa.";
-    }
+    // Inicializacion del mapa Leaflet
+    const map = L.map("map").setView([40.4172, -3.7064], 14); // Vista inicial en Madrid
 
-    function render() {
-      renderTabs();
-      const stops = DATA[activeDay] || [];
-      const city = stops[0]?.lat < 41 ? "Madrid" : "Roma";
-      const dateStr = stops[0]?.date || "";
-      document.getElementById("subtitle").textContent = `Dia ${activeDay} · ${dateStr} · ${city}`;
+    // Capa base de teselas OpenStreetMap
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { // URL de teselas OSM
+      maxZoom: 19, // Zoom maximo permitido
+      attribution: "&copy; OpenStreetMap contributors" // Atribucion obligatoria
+    }).addTo(map); // Agrega teselas al mapa
 
-      const totalMeters = stops.reduce((a, s) => a + (s.meters || 0), 0);
-      const totalMins = stops.reduce((a, s) => a + (s.duration_min || 0), 0);
-      const transitCount = stops.filter(s => s.mode === "transit").length;
-      document.getElementById("kpis").innerHTML = `
-        <div class="kpi"><span>Paradas</span><strong>${stops.length}</strong></div>
-        <div class="kpi"><span>Distancia</span><strong>${(totalMeters/1000).toFixed(2)} km</strong></div>
-        <div class="kpi"><span>Tiempo tramos</span><strong>${totalMins} min</strong></div>
-        <div class="kpi"><span>Tramos transit</span><strong>${transitCount}</strong></div>
-      `;
+    // Grupos de capas para limpiar y controlar por separado
+    const stopsLayer = L.layerGroup().addTo(map); // Marcadores numerados de paradas
+    const toiletsLayer = L.layerGroup(); // Capa opcional de banos (inicia apagada)
+    window.routeLayers = []; // Arreglo de lineas de ruta actuales
+    let currentBounds = null; // Limites geograficos del dia activo
+    let toiletsLoaded = false; // Evita descargar el JSON mas de una vez
+    let toiletsVisible = false; // Estado actual del boton de banos
 
-      markers.clearLayers();
-      const bounds = [];
-      document.getElementById("timeline").innerHTML = stops.map((s, i) => {
-        bounds.push([s.lat, s.lng]);
-        L.marker([s.lat, s.lng]).bindPopup(`<b>${i+1}. ${esc(s.name)}</b><br>${s.time} (${s.mode})`).addTo(markers);
-        const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
-        const geo = `geo:${s.lat},${s.lng}?q=${encodeURIComponent(s.name)}`;
-        return `
-          <article class="stop">
-            <div class="row">
-              <strong>${i+1}. ${esc(s.name)}</strong>
-              <span class="badge">${s.time} · ${s.mode}</span>
-            </div>
-            <div class="meta">${esc(s.address)}</div>
-            <div class="meta">${esc(s.notes)}</div>
-            <div class="links">
-              <a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a>
-              <a href="${geo}">geo:</a>
-            </div>
-          </article>
-        `;
-      }).join("");
+    // Cache en memoria para no repetir consultas identicas a OSRM
+    const osrmCache = new Map(); // Clave: "lng1,lat1;lng2,lat2" -> GeoJSON
 
-      if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
-      drawRoute(stops);
-    }
-    render();
-  </script>
-</body>
-</html>
+    // Icono personalizado para los marcadores de banos
+    const toiletIcon = L.divIcon({ // Marcador HTML ligero
+      className: "toilet-pin", // Clase CSS definida arriba
+      html: "WC", // Etiqueta visible en el pin
+      iconSize: [28, 28], // Dimension del icono
+      iconAnchor: [14, 14] // Centro del icono sobre la coordenada
+    }); // Fin icono bano
+
+    // Devuelve el color de un tramo; si regresa al hotel al final, usa gris oscuro
+    function getSegmentColor(index, totalSegments, stopA, stopB) { // Calcula color por tramo
+      const isReturnToHotel = index === totalSegments - 1 && stopA.name === stopB.name; // Detecta regreso
+      if (isReturnToHotel) return "#4b5563"; // Gris oscuro para regreso al hotel
+      return ROUTE_COLORS[index % ROUTE_COLORS.length]; // Rotacion de colores por tramo
+    } // Fin getSegmentColor
+
+    // Dibuja todas las rutas del dia SIEMPRE en modo peatonal (foot) tramo por tramo
+    async function drawRoute(stops) { // Recibe las paradas ordenadas del dia
+      window.routeLayers.forEach(layer => map.removeLayer(layer)); // Elimina rutas anteriores
+      window.routeLayers = []; // Reinicia lista de capas de ruta
+      const legendEl = document.getElementById("route-legend"); // Contenedor de leyenda
+      legendEl.innerHTML = ""; // Limpia leyenda anterior
+
+      const totalSegments = Math.max(0, stops.length - 1); // Cantidad de tramos del dia
+
+      for (let i = 0; i < totalSegments; i++) { // Itera cada par consecutivo (i -> i+1)
+        const a = stops[i]; // Parada origen
+        const b = stops[i + 1]; // Parada destino
+        const color = getSegmentColor(i, totalSegments, a, b); // Color unico del tramo
+        const coords = `${a.lng},${a.lat};${b.lng},${b.lat}`; // Formato lon,lat exigido por OSRM
+        const url = `https://router.project-osrm.org/route/v1/foot/${coords}?overview=full&geometries=geojson`; // Perfil foot obligatorio
+
+        // Agrega item de leyenda para identificar el color del tramo
+        const chip = document.createElement("span"); // Crea chip visual
+        chip.className = "legend-item"; // Aplica estilo
+        chip.innerHTML = `<span class="swatch" style="background:${color}"></span>${i + 1}. ${b.name}`; // Etiqueta corta
+        legendEl.appendChild(chip); // Inserta en leyenda
+
+        try { // Intenta obtener geometria real de calles peatonales
+          let geom = osrmCache.get(coords); // Revisa cache en memoria
+          if (!geom) { // Si no estaba en cache, consulta OSRM
+            const res = await fetch(url); // Peticion HTTP a OSRM
+            if (!res.ok) throw new Error(`OSRM ${res.status}`); // Valida respuesta
+            const data = await res.json(); // Parsea JSON
+            geom = data && data.routes && data.routes[0] && data.routes[0].geometry; // Extrae geometria
+            if (!geom) throw new Error("Sin geometria"); // Valida geometria
+            osrmCache.set(coords, geom); // Guarda en cache
+          } // Fin consulta OSRM
+
+          const line = L.geoJSON(geom, { // Crea capa GeoJSON del tramo
+            style: { color: color, weight: 5, opacity: 0.92 } // Estilo visual del tramo
+          }) // Fin L.geoJSON
+            .bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (a pie)`) // Tooltip al pasar/tocar
+            .addTo(map); // Agrega al mapa
+          window.routeLayers.push(line); // Guarda referencia para limpiar luego
+        } catch (_) { // Respaldo si OSRM falla o tarda
+          const fallback = L.polyline( // Linea punteada entre origen y destino
+            [[a.lat, a.lng], [b.lat, b.lng]], // Coordenadas lat,lng para Leaflet
+            { color: color, weight: 4, opacity: 0.8, dashArray: "6, 8" } // Estilo punteado
+          ) // Fin L.polyline
+            .bindTooltip(`${i + 1}. ${a.name} -> ${b.name} (aprox. a pie)`) // Tooltip respaldo
+            .addTo(map); // Agrega al mapa
+          window.routeLayers.push(fallback); // Guarda referencia
+        } // Fin catch
+      } // Fin for
+    } // Fin drawRoute
+
+    // Renderiza marcadores, tarjetas laterales y dispara el trazado peatonal
+    async function renderDay(dayNumber) { // Cambia la vista al dia seleccionado
+      const stops = ITINERARY_DATA.filter(item => item.day === Number(dayNumber)); // Filtra paradas del dia
+      stopsLayer.clearLayers(); // Limpia marcadores anteriores
+      const listEl = document.getElementById("stops-list"); // Contenedor lateral
+      listEl.innerHTML = ""; // Limpia lista anterior
+
+      if (!stops.length) return; // Seguridad si el dia no tiene filas
+
+      const coordsList = []; // Acumula puntos para encuadrar el mapa
+      const totalMinutes = stops.reduce((acc, s) => acc + (Number(s.duration_min) || 0), 0); // Suma duraciones
+
+      stops.forEach((stop, idx) => { // Crea marcador y tarjeta por parada
+        const marker = L.circleMarker([stop.lat, stop.lng], { // Marcador circular numerado
+          radius: 9, // Tamano del pin
+          color: "#111827", // Borde oscuro
+          weight: 2, // Grosor del borde
+          fillColor: idx === 0 ? "#16a34a" : "#2563eb", // Verde inicio, azul paradas
+          fillOpacity: 0.95 // Opacidad alta
+        }) // Fin circleMarker
+          .bindPopup(`<strong>${idx + 1}. ${stop.name}</strong><br>Hora: ${stop.time} | Modo: walking | Tramo: ${stop.duration_min} min<br><small>${stop.address}</small><br><small>${stop.notes}</small>`) // Popup detalle
+          .addTo(stopsLayer); // Agrega al grupo de paradas
+
+        marker.bindTooltip(`${idx + 1}. ${stop.name}`, { permanent: false }); // Etiqueta rapida
+        coordsList.push([stop.lat, stop.lng]); // Guarda coordenada
+
+        const card = document.createElement("div"); // Tarjeta lateral
+        card.className = "stop-card"; // Clase CSS
+        card.innerHTML = `
+          <div class="stop-title">${idx + 1}. ${stop.name}</div>
+          <div class="stop-sub">${stop.date} ${stop.time} &middot; ${stop.duration_min} min &middot; walking</div>
+          <div class="stop-sub">${stop.address}</div>
+        `; // Contenido de la tarjeta
+        card.addEventListener("click", () => { // Centra y abre popup al hacer clic
+          map.setView([stop.lat, stop.lng], 16); // Acerca a la parada
+          marker.openPopup(); // Muestra detalle
+        }); // Fin click tarjeta
+        listEl.appendChild(card); // Agrega tarjeta al panel
+      }); // Fin forEach
+
+      currentBounds = L.latLngBounds(coordsList); // Calcula encuadre del dia
+      map.fitBounds(currentBounds, { padding: [30, 30] }); // Ajusta vista inicial
+
+      document.getElementById("day-meta").textContent = // Actualiza resumen superior
+        `Dia ${dayNumber} (${stops[0].date}) | ${stops.length} paradas | ${totalMinutes} min acumulados | Solo a pie`; // Texto
+
+      await drawRoute(stops); // Dibuja rutas coloreadas en modo foot
+    } // Fin renderDay
+
+    // Carga puntos de banos desde ./data/restrooms_poi.json con respaldo local
+    async function loadToilets() { // Carga una sola vez la capa de banos
+      if (toiletsLoaded) return; // Evita duplicar marcadores
+      let items = FALLBACK_TOILETS; // Usa respaldo por defecto
+      try { // Intenta cargar archivo JSON externo
+        const res = await fetch("./data/restrooms_poi.json", { cache: "no-store" }); // Peticion relativa
+        if (res.ok) { // Si existe y responde 200
+          const parsed = await res.json(); // Parsea JSON
+          if (Array.isArray(parsed) && parsed.length) items = parsed; // Reemplaza respaldo
+        } // Fin if
+      } catch (_) { // Si falla el fetch, mantiene FALLBACK_TOILETS
+      } // Fin catch
+
+      items.forEach(p => { // Agrega marcador por cada bano
+        if (typeof p.lat !== "number" || typeof p.lng !== "number") return; // Valida coordenadas
+        L.marker([p.lat, p.lng], { icon: toiletIcon }) // Crea pin WC
+          .bindPopup(`<strong>${p.name}</strong><br>${p.city || ""}<br><small>${p.notes || ""}</small>`) // Popup
+          .addTo(toiletsLayer); // Agrega al grupo
+      }); // Fin forEach
+      toiletsLoaded = true; // Marca capa como cargada
+    } // Fin loadToilets
+
+    // Pobla el selector de dias (1 a 14)
+    const daySelect = document.getElementById("day-select"); // Referencia al select
+    const uniqueDays = [...new Set(ITINERARY_DATA.map(d => d.day))].sort((a, b) => a - b); // Dias unicos
+    uniqueDays.forEach(d => { // Crea una opcion por dia
+      const opt = document.createElement("option"); // Elemento option
+      opt.value = String(d); // Valor numerico
+      opt.textContent = `Dia ${d}`; // Texto visible
+      daySelect.appendChild(opt); // Agrega al select
+    }); // Fin forEach
+
+    // Eventos de interfaz
+    daySelect.addEventListener("change", e => renderDay(e.target.value)); // Cambia de dia
+    document.getElementById("fit-btn").addEventListener("click", () => { // Reencuadra ruta activa
+      if (currentBounds) map.fitBounds(currentBounds, { padding: [30, 30] }); // Aplica bounds
+    }); // Fin click fit-btn
+
+    document.getElementById("toggle-toilets").addEventListener("click", async e => { // Alterna capa de banos
+      toiletsVisible = !toiletsVisible; // Invierte estado
+      if (toiletsVisible) { // Mostrar banos
+        await loadToilets(); // Carga datos si hace falta
+        toiletsLayer.addTo(map); // Agrega capa al mapa
+        e.currentTarget.textContent = "Banos: ON"; // Actualiza texto
+        e.currentTarget.classList.add("active"); // Resalta boton
+      } else { // Ocultar banos
+        map.removeLayer(toiletsLayer); // Quita capa del mapa
+        e.currentTarget.textContent = "Banos: OFF"; // Actualiza texto
+        e.currentTarget.classList.remove("active"); // Quita resaltado
+      } // Fin if/else
+    }); // Fin click toggle-toilets
+
+    // Render inicial del Dia 1
+    renderDay(uniqueDays[0] || 1); // Inicia en el primer dia disponible
+  </script> // Fin de logica
+</body> <!-- Fin cuerpo -->
+</html> <!-- Fin documento -->
